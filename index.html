@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автор</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-darker: #050505;
+            --bg-card: #111111;
+            --border-color: #222222;
+            --text-primary: #f5f5f5;
+            --text-secondary: #aaaaaa;
+            --text-muted: #666666;
+            --accent-color: #7a7aff;
+            --accent-hover: #9b9bff;
+        }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(30, 30, 30, 0.8) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(40, 40, 40, 0.6) 0%, transparent 40%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+        
+        
+        .header {
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 50px;
+        }
+        
+        .site-title {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+        
+        .site-subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+        
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        
+        
+        .author-photo-container {
+            background-color: var(--bg-card);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .author-photo-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .author-photo-frame {
+            position: relative;
+            padding: 20px;
+        }
+        
+        .author-photo {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 2px;
+            filter: grayscale(20%) contrast(1.1);
+            transition: filter 0.3s ease;
+        }
+        
+        .author-photo-container:hover .author-photo {
+            filter: grayscale(0%) contrast(1);
+        }
+        
+        .photo-caption {
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+        
+        
+        .social-section {
+            background-color: var(--bg-card);
+            border-radius: 4px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 25px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--accent-color);
+        }
+        
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.02);
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+        
+        .social-link:hover {
+            background-color: rgba(122, 122, 255, 0.05);
+            border-color: rgba(122, 122, 255, 0.3);
+            color: var(--text-primary);
+            transform: translateX(5px);
+        }
+        
+        .social-link i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .social-name {
+            font-size: 0.95rem;
+        }
+        
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+        
+        
+        .about-section {
+            background-color: var(--bg-card);
+            border-radius: 4px;
+            padding: 40px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+        }
+        
+        
+        .books-section {
+            background-color: var(--bg-card);
+            border-radius: 4px;
+            padding: 40px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .book-card {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .book-card:hover {
+            background-color: rgba(122, 122, 255, 0.05);
+            border-color: rgba(122, 122, 255, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        .book-cover {
+            height: 200px;
+            background-color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+        
+        .book-cover i {
+            font-size: 4rem;
+            color: var(--accent-color);
+            opacity: 0.7;
+        }
+        
+        .book-info {
+            padding: 25px;
+        }
+        
+        .book-title {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+        
+        .book-description {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        
+        
+        .footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+        
+        .copyright {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--accent-color);
+        }
+        
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .container {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        
+        @media (max-width: 992px) {
+            .content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .sidebar {
+                max-width: 400px;
+                margin: 0 auto;
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 0;
+            }
+            
+            .site-title {
+                font-size: 1.5rem;
+            }
+            
+            .about-section, .books-section, .social-section {
+                padding: 25px;
+            }
+            
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content {
+                gap: 30px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .site-title {
+                font-size: 1.3rem;
+            }
+            
+            .about-section, .books-section, .social-section {
+                padding: 20px;
+            }
+            
+            .author-photo-frame {
+                padding: 15px;
+            }
+            
+            .social-link {
+                padding: 12px;
+            }
+        }
+        
+        
+        ::selection {
+            background-color: rgba(122, 122, 255, 0.3);
+            color: var(--text-primary);
+        }
+        
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-darker);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <header class="header">
+            <h1 class="site-title">S.B</h1>
+            <div class="site-subtitle">Писательский псевдоним — Хару</div>
+        </header>
+        
+        
+        <main class="content">
+            
+            <aside class="sidebar">
+                
+                <div class="author-photo-container">
+                    <div class="author-photo-frame">
+                        
+                        <img src="ss.jpg" alt="Хару" class="author-photo">
+                    </div>
+                    <div class="photo-caption">
+                        «Каждая история — это окно в другой мир»
+                    </div>
+                </div>
+                
+                
+                <div class="social-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-share-alt"></i>
+                        Социальные сети
+                    </h2>
+                    <div class="social-links">
+                        
+                        <a href="https://t.me/uglydest1ny" class="social-link" target="_blank">
+                            <i class="fab fa-telegram"></i>
+                            <span class="social-name">Telegram</span>
+                        </a>
+                        <a href="https://tiktok.com/@dest1ny.unreal" class="social-link" target="_blank">
+                            <i class="fab fa-tiktok"></i>
+                            <span class="social-name">TikTok</span>
+                        </a>
+                        <a href="https://instagram.com/dsst1nys" class="social-link" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                            <span class="social-name">Instagram</span>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+            
+            
+            <div class="main-content">
+                
+                <section class="about-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-user"></i>
+                        Обо мне
+                    </h2>
+                    <div class="about-text">
+                        <p>Я создаю миры из слов. Каждая история, которую я пишу — это попытка поймать ускользающие эмоции, сохранить моменты, которые исчезают слишком быстро, и рассказать о том, что остается, когда всё остальное уходит.</p>
+                        <p>Мои произведения часто балансируют на грани реальности и вымысла, исследуя темы памяти, утраты и тихой красоты обыденного. Я верю, что самые глубокие истории часто скрываются между строк, в паузах и недосказанностях.</p>
+                        <p>Работаю в разных жанрах, но всегда стремлюсь сохранить эмоциональную глубину и атмосферность, которые делают историю живой.</p>
+                    </div>
+                </section>
+                
+                
+                <section class="books-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-book"></i>
+                        Мои книги
+                    </h2>
+                    <div class="books-grid">
+                        
+                        <a href="https://onestephh.vercel.app/index.html" class="book-card">
+                            <div class="book-cover">
+                                <i class="fas fa-feather-alt"></i>
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">Лишь один шаг</h3>
+                                <p class="book-description">История о любви, утрате и невысказанных словах. 15 глав о том, как один шаг может изменить всё.</p>
+                            </div>
+                        </a>
+                        
+                        
+                        <a href="https://throughoblivion.vercel.app/" class="book-card">
+                            <div class="book-cover">
+                                <i class="fas fa-hand-paper"></i>
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title">Через забвение</h3>
+                                <p class="book-description">21 глава о памяти, рисунках и прикосновениях. История Юки и Мицуки, которые пытаются сохранить то, что невозможно удержать.</p>
+                            </div>
+                        </a>
+                        
+                        
+                        <a href="heart.html" class="book-card">
+                            <div class="book-cover">
+                                <i class="fas fa-moon"></i>
+                            </div>
+                            <div class="book-info">
+                                <h3 class="book-title"></h3>
+                                <p class="book-description"></p>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.sidebar, .about-section, .books-section');
+            
+            elements.forEach((element, index) => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }, 100 + (index * 200));
+            });
+            
+            
+            const bookCards = document.querySelectorAll('.book-card');
+            bookCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('.book-cover i');
+                    if (icon) {
+                        icon.style.transform = 'scale(1.1) rotate(5deg)';
+                        icon.style.transition = 'transform 0.3s ease';
+                    }
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    const icon = this.querySelector('.book-cover i');
+                    if (icon) {
+                        icon.style.transform = 'scale(1) rotate(0deg)';
+                    }
+                });
+            });
+            
+            
+            const authorPhoto = document.querySelector('.author-photo');
+            if (authorPhoto) {
+                authorPhoto.style.opacity = '0';
+                setTimeout(() => {
+                    authorPhoto.style.transition = 'opacity 0.8s ease';
+                    authorPhoto.style.opacity = '1';
+                }, 500);
+            }
+        });
+        
+        
+        let originalTitle = document.title;
+        
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                document.title = 'Возвращайтесь...';
+            } else {
+                document.title = originalTitle;
+            }
+        });
+    </script>
+</body>
+</html>
